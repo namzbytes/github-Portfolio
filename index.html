@@ -1,546 +1,241 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0b0b">
+    <meta name="description" content="Namritha Sivachandran — Computer Science Engineering student exploring cloud computing, software development and thoughtful digital experiences.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <script src="zjava.js" defer></script>
     <title>Namritha Sivachandran | Portfolio</title>
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Segoe UI', sans-serif;
-            background: #080b16;
-            color: #ffffff;
-            line-height: 1.7;
-        }
-
-        :root {
-            --blue: #38bdf8;
-            --purple: #a78bfa;
-            --card: #111827;
-        }
-
-        nav {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 20px 8%;
-            background: #0b1020;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            border-bottom: 1px solid #263047;
-        }
-
-        .logo {
-            font-size: 23px;
-            font-weight: bold;
-            color: var(--blue);
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 25px;
-        }
-
-        nav a {
-            text-decoration: none;
-            color: white;
-            transition: 0.3s;
-        }
-
-        nav a:hover {
-            color: var(--blue);
-        }
-
-        section {
-            padding: 90px 10%;
-        }
-
-        .hero {
-            min-height: 85vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            background:
-                radial-gradient(circle at top, #172554, transparent 55%);
-        }
-
-        .hero h1 {
-            font-size: clamp(38px, 7vw, 65px);
-            margin-bottom: 15px;
-        }
-
-        .hero h1 span {
-            color: var(--blue);
-        }
-
-        .hero h2 {
-            color: var(--purple);
-            font-size: 23px;
-            margin-bottom: 20px;
-        }
-
-        .hero p {
-            max-width: 650px;
-            color: #cbd5e1;
-        }
-
-        .buttons {
-            margin-top: 30px;
-            display: flex;
-            gap: 15px;
-            flex-wrap: wrap;
-            justify-content: center;
-        }
-
-        .btn {
-            padding: 12px 25px;
-            border-radius: 30px;
-            text-decoration: none;
-            background: var(--blue);
-            color: #080b16;
-            font-weight: bold;
-            transition: 0.3s;
-        }
-
-        .btn:hover {
-            background: var(--purple);
-            transform: translateY(-4px);
-        }
-
-        .outline {
-            background: transparent;
-            border: 1px solid var(--blue);
-            color: white;
-        }
-
-        .section-title {
-            font-size: 35px;
-            text-align: center;
-            margin-bottom: 40px;
-        }
-
-        .section-title span {
-            color: var(--blue);
-        }
-
-        .about {
-            max-width: 850px;
-            margin: auto;
-            text-align: center;
-            color: #cbd5e1;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 22px;
-        }
-
-        .card {
-            background: var(--card);
-            padding: 25px;
-            border-radius: 15px;
-            border: 1px solid #263047;
-            transition: 0.3s;
-        }
-
-        .card:hover {
-            transform: translateY(-7px);
-            border-color: var(--blue);
-        }
-
-        .card h3 {
-            color: var(--blue);
-            margin-bottom: 12px;
-        }
-
-        .card p, .card li {
-            color: #cbd5e1;
-            font-size: 14px;
-        }
-
-        .card ul {
-            padding-left: 20px;
-        }
-
-        .tag {
-            display: inline-block;
-            padding: 7px 13px;
-            background: #172554;
-            color: #7dd3fc;
-            border-radius: 20px;
-            margin: 5px;
-            font-size: 13px;
-        }
-
-        .timeline {
-            max-width: 750px;
-            margin: auto;
-            border-left: 2px solid var(--blue);
-            padding-left: 25px;
-        }
-
-        .timeline-item {
-            margin-bottom: 30px;
-        }
-
-        .timeline-item h3 {
-            color: var(--blue);
-        }
-
-        .contact {
-            text-align: center;
-        }
-
-        .contact a {
-            color: var(--blue);
-            text-decoration: none;
-        }
-
-        footer {
-            background: #0b1020;
-            padding: 25px;
-            text-align: center;
-            color: #94a3b8;
-        }
-
-        @media(max-width: 700px) {
-            nav {
-                flex-direction: column;
-                gap: 15px;
-            }
-
-            nav ul {
-                gap: 12px;
-                flex-wrap: wrap;
-                justify-content: center;
-                font-size: 13px;
-            }
-
-            section {
-                padding: 65px 6%;
-            }
-        }
-    </style>
 </head>
-
 <body>
-
-<!-- NAVIGATION -->
-<nav>
-    <div class="logo">NAMRITHA.</div>
-
-    <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#achievements">Achievements</a></li>
-        <li><a href="#contact">Contact</a></li>
-    </ul>
-</nav>
-
-<!-- HOME -->
-<section class="hero" id="home">
-
-    <h1>Hi, I'm <span>Namritha Sivachandran</span></h1>
-
-    <h2>Computer Science Engineering Student</h2>
-
-    <p>
-        Exploring in  Cloud Engineer | Exploring in Software Developer |
-        UI/UX Enthusiast
-    </p>
-
-    <p>
-        Exploring technology, building ideas and creating
-        solutions for tomorrow.
-    </p>
-
-    <div class="buttons">
-        <a href="#projects" class="btn">Explore My Projects</a>
-
-        <a href="#contact" class="btn outline">Contact Me</a>
-
-        <a href="resume.pdf" class="btn outline" download>
-            Download Resume
-        </a>
-    </div>
-
-</section>
-
-<!-- ABOUT -->
-<section id="about">
-
-    <h2 class="section-title">About <span>Me</span></h2>
-
-    <div class="about">
-        <p>
-            I'm Namritha Sivachandran, a second-year B.E.
-            Computer Science Engineering student at
-            Velalar College of Engineering and Technology.
-
-            I'm interested in Cloud Computing, Cloud Networking,
-            Software Development, Cybersecurity and UI/UX Design.
-
-            I enjoy exploring new technologies, developing
-            innovative project concepts and participating
-            in technical activities.
-
-            My goal is to gain practical industry experience
-            and become a skilled technology professional.
-        </p>
-    </div>
-
-</section>
-
-<!-- SKILLS -->
-<section id="skills">
-
-    <h2 class="section-title">My <span>Skills</span></h2>
-
-    <div class="grid">
-
-        <div class="card">
-            <h3>Programming</h3>
-            <span class="tag">Java</span>
-            <span class="tag">C++</span>
-            <span class="tag">HTML</span>
-        </div>
-
-        <div class="card">
-            <h3>Areas of Interest</h3>
-            <span class="tag">Cloud Computing</span>
-            <span class="tag">Cloud Networking</span>
-            <span class="tag">UI/UX Design</span>
-            <span class="tag">Cybersecurity</span>
-        </div>
-
-        <div class="card">
-            <h3>Professional Skills</h3>
-            <span class="tag">Communication</span>
-            <span class="tag">Leadership</span>
-            <span class="tag">Teamwork</span>
-            <span class="tag">Creativity</span>
-            <span class="tag">Presentation</span>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- PROJECTS -->
-<section id="projects">
-
-    <h2 class="section-title">Featured <span>Projects</span></h2>
-
-    <div class="grid">
-
-        <div class="card">
-            <h3>01. QR Code-Based Attendance System</h3>
-
-            <p>
-                An academic project concept exploring QR-based
-                attendance recording to reduce manual data entry.
-            </p>
-
-            <br>
-
-            <ul>
-                <li>Duplicate-entry prevention concept</li>
-                <li>Administrator access</li>
-                <li>Attendance report exports</li>
-                <li>Advanced to second level at Idea Fest 25</li>
-            </ul>
-        </div>
-
-        <div class="card">
-            <h3>02. Intelligent Examination Seating System</h3>
-
-            <p>
-                A web development project concept for organizing
-                student allocation across examination halls.
-            </p>
-
-            <br>
-
-            <ul>
-                <li>Hall capacity management</li>
-                <li>Organized seating allocation</li>
-                <li>Printable seating arrangements</li>
-                <li>PDF report planning</li>
-            </ul>
-        </div>
-
-        <div class="card">
-            <h3>03. Machine Care 360 AI</h3>
-
-            <p>
-                A proposed AI-based predictive maintenance
-                solution for Micro, Small and Medium Enterprises.
-            </p>
-
-            <br>
-
-            <ul>
-                <li>Temperature and vibration monitoring</li>
-                <li>Electrical sensor readings</li>
-                <li>Machine health dashboards</li>
-                <li>Predictive maintenance concept</li>
-            </ul>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- EDUCATION -->
-<section id="education">
-
-    <h2 class="section-title">My <span>Education</span></h2>
-
-    <div class="timeline">
-
-        <div class="timeline-item">
-            <h3>B.E. Computer Science and Engineering</h3>
-            <p>Velalar College of Engineering and Technology</p>
-            <p>Erode, Tamil Nadu</p>
-            <p>Expected Graduation: 2029</p>
-            <p>First Year CGPA: 8.5</p>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- ACHIEVEMENTS -->
-<section id="achievements">
-
-    <h2 class="section-title">Achievements & <span>Recognition</span></h2>
-
-    <div class="grid">
-
-        <div class="card">
-            <h3>Second Prize</h3>
-            <p>
-                English and Physics Paper Presentation,
-                Science Club – PHENMACH,
-                7 March 2026.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>Idea Fest 25</h3>
-            <p>
-                Advanced to the second level of the project expo
-                with QR Code-Based Attendance System.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>Symposium 26</h3>
-            <p>
-                Participated in Symposium 26 and other
-                academic and technical activities.
-            </p>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- LEADERSHIP -->
-<section id="leadership">
-
-    <h2 class="section-title">Leadership & <span>Experience</span></h2>
-
-    <div class="grid">
-
-        <div class="card">
-            <h3>Team Leadership</h3>
-            <p>
-                Served as a team leader in academic
-                and project-related activities.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>Seminar Hosting</h3>
-            <p>
-                Hosted seminars and participated
-                in technical presentations.
-            </p>
-        </div>
-
-        <div class="card">
-            <h3>Communication</h3>
-            <p>
-                Prepared presentation materials to
-                communicate technical ideas clearly.
-            </p>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- CONTACT -->
-<section id="contact" class="contact">
-
-    <h2 class="section-title">Let's <span>Connect</span></h2>
-
-    <p>I'm open to learning opportunities and internships.</p>
-
-    <br>
-
-    <p>
-        Email:
-        <a href="mailto:namrithadharshana21@gmail.com">
-            namrithadharshana21@gmail.com
-        </a>
-    </p>
-
-    <p>
-        GitHub:
-        <a href="https://github.com/namzbytes" target="_blank">
-            github.com/namzbytes
-        </a>
-    </p>
-
-    <p>
-        LinkedIn:
-        <a href="https://www.linkedin.com/in/namritha-sivachandran-444b72366/"
-           target="_blank">
-            Connect on LinkedIn
-        </a>
-    </p>
-
-    <br>
-
-    <a href="mailto:namrithadharshana21@gmail.com" class="btn">
-        Say Hello
-    </a>
-
-</section>
-
-<!-- FOOTER -->
-<footer>
-    <p>© 2026 Namritha Sivachandran | Personal Portfolio</p>
-    <p>Designed with passion and creativity.</p>
-</footer>
-
+    <header class="site-header">
+        <nav class="nav-shell" aria-label="Main navigation">
+            <a class="logo" href="#home" aria-label="Namritha, home">NAMRITHA<span>.</span></a>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-menu" aria-label="Open navigation menu">
+                <span></span><span></span>
+            </button>
+            <div class="nav-menu" id="primary-menu">
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#achievements">Achievements</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <a class="nav-cta" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero section-wrap" id="home" aria-labelledby="hero-title">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="eyebrow-line"></span> Hello, welcome to my portfolio</p>
+                <h1 id="hero-title">Hello, I’m<br><span class="accent-text">Namritha</span><span class="hero-period">.</span></h1>
+                <p class="hero-role">Computer Science Engineering Student</p>
+                <p class="hero-description">Exploring Cloud Computing, Software Development and innovative technologies. Passionate about building meaningful digital solutions.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
+                    <a class="button button-secondary" href="mailto:namrithadharshana21@gmail.com?subject=Resume%20request">Request my resume <span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="hero-socials" aria-label="Social profiles">
+                    <span>Find me on</span>
+                    <a href="https://github.com/namzbytes" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)">GitHub <span aria-hidden="true">↗</span></a>
+                    <a href="https://www.linkedin.com/in/namritha-sivachandran-444b72366/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)">LinkedIn <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+            <div class="hero-visual" aria-label="Namritha's profile portrait">
+                <div class="visual-orbit orbit-one"></div>
+                <div class="visual-orbit orbit-two"></div>
+                <div class="portrait-frame">
+                    <div class="portrait-glow"></div>
+                    <img
+                        src="zximages/Screenshot 2026-12-28 at 9.44.24 AM.png"
+                        alt="Namritha Sivachandran - Computer Science Engineering Student"
+                    >
+                </div>
+                <span class="visual-index">01 / PORTFOLIO</span>
+                <span class="visual-mark" aria-hidden="true">N<span>.</span></span>
+            </div>
+            <a class="scroll-cue" href="#about"><span></span> Scroll to explore</a>
+        </section>
+
+        <section class="section-wrap about-section" id="about" aria-labelledby="about-title">
+            <div class="section-heading">
+                <p class="eyebrow"><span class="eyebrow-line"></span> A little about me</p>
+                <h2 id="about-title">Curiosity first.<br><span class="accent-text">Always building.</span></h2>
+            </div>
+            <div class="about-content">
+                <p class="about-lead">I’m a second-year B.E. Computer Science Engineering student at <strong>Velalar College of Engineering and Technology</strong>, working toward my degree with an expected graduation in 2029.</p>
+                <p class="body-copy">I’m drawn to the systems and experiences that make technology useful. From cloud infrastructure to thoughtful interfaces, I enjoy learning how ideas can become practical, meaningful digital solutions.</p>
+                <div class="about-facts">
+                    <div><span class="fact-value">8.5</span><span class="fact-label">First-year CGPA</span></div>
+                    <div><span class="fact-value">2029</span><span class="fact-label">Expected graduation</span></div>
+                    <div><span class="fact-value">02</span><span class="fact-label">Year of study</span></div>
+                </div>
+                <div class="interest-row">
+                    <span class="interest-label">Currently curious about</span>
+                    <div class="interest-tags">
+                        <span>Cloud Computing</span><span>Cloud Networking</span><span>UI/UX Design</span><span>Cyber Security</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-wrap skills-section" id="skills" aria-labelledby="skills-title">
+            <div class="section-intro">
+                <div>
+                    <p class="eyebrow"><span class="eyebrow-line"></span> Tools of the trade</p>
+                    <h2 id="skills-title">Skills &amp; <span class="accent-text">interests.</span></h2>
+                </div>
+                <p class="section-aside">A growing toolkit—grounded in core technologies and guided by curiosity.</p>
+            </div>
+            <div class="skills-layout">
+                <article class="skill-panel">
+                    <div class="panel-topline"><span>01</span><span>TECHNICAL SKILLS</span></div>
+                    <h3>Building blocks</h3>
+                    <p class="body-copy">Technologies in my current toolkit.</p>
+                    <div class="skill-list">
+                        <div class="skill-item"><span class="skill-symbol">J</span><span>Java</span><span class="skill-arrow">↗</span></div>
+                        <div class="skill-item"><span class="skill-symbol">C</span><span>C++</span><span class="skill-arrow">↗</span></div>
+                        <div class="skill-item"><span class="skill-symbol">&lt;/&gt;</span><span>HTML</span><span class="skill-arrow">↗</span></div>
+                        <div class="skill-item"><span class="skill-symbol">#</span><span>CSS</span><span class="skill-arrow">↗</span></div>
+                        <div class="skill-item"><span class="skill-symbol">JS</span><span>JavaScript</span><span class="skill-arrow">↗</span></div>
+                    </div>
+                </article>
+                <article class="skill-panel skill-panel-accent">
+                    <div class="panel-topline"><span>02</span><span>EXPLORING</span></div>
+                    <h3>Where I’m headed</h3>
+                    <p class="body-copy">Areas I’m actively learning about and hope to explore further.</p>
+                    <div class="explore-list">
+                        <div><span class="explore-icon">01</span><span>Cloud Computing</span><em>Learning</em></div>
+                        <div><span class="explore-icon">02</span><span>UI/UX Design</span><em>Interest</em></div>
+                        <div><span class="explore-icon">03</span><span>Cloud Networking</span><em>Interest</em></div>
+                        <div><span class="explore-icon">04</span><span>Cyber Security</span><em>Interest</em></div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="section-wrap projects-section" id="projects" aria-labelledby="projects-title">
+            <div class="section-intro">
+                <div>
+                    <p class="eyebrow"><span class="eyebrow-line"></span> Selected concepts</p>
+                    <h2 id="projects-title">Ideas into <span class="accent-text">possibility.</span></h2>
+                </div>
+                <p class="section-aside">A selection of academic project work and concepts I’ve been shaping.</p>
+            </div>
+            <div class="project-list">
+                <article class="project-card">
+                    <div class="project-number">01</div>
+                    <div class="project-body">
+                        <div class="project-meta"><span class="status-dot"></span> Project concept</div>
+                        <h3>QR Code-Based<br>Attendance System</h3>
+                        <p>An academic project concept exploring QR-based attendance recording as an alternative to manual data entry. Presented at Idea Fest 25, where it advanced to the second level.</p>
+                    </div>
+                    <div class="project-side"><span class="project-glyph" aria-hidden="true">⌗</span><span class="project-link-label">ACADEMIC PROJECT</span></div>
+                </article>
+                <article class="project-card">
+                    <div class="project-number">02</div>
+                    <div class="project-body">
+                        <div class="project-meta"><span class="status-dot"></span> Project concept</div>
+                        <h3>Intelligent Examination<br>Seating Arrangement</h3>
+                        <p>A web development project concept focused on organizing student allocation across examination halls.</p>
+                    </div>
+                    <div class="project-side"><span class="project-glyph" aria-hidden="true">▦</span><span class="project-link-label">WEB DEVELOPMENT</span></div>
+                </article>
+                <article class="project-card">
+                    <div class="project-number">03</div>
+                    <div class="project-body">
+                        <div class="project-meta"><span class="status-dot"></span> Concept</div>
+                        <h3>Machine Care 360 AI</h3>
+                        <p>An AI-based predictive maintenance concept exploring how machine condition data could support earlier maintenance decisions.</p>
+                    </div>
+                    <div class="project-side"><span class="project-glyph" aria-hidden="true">◉</span><span class="project-link-label">PREDICTIVE MAINTENANCE</span></div>
+                </article>
+            </div>
+            <p class="project-note">Repository links and technology stacks are omitted where they haven’t been publicly verified.</p>
+        </section>
+
+        <section class="section-wrap recognition-section" id="achievements" aria-labelledby="achievements-title">
+            <div class="section-intro">
+                <div>
+                    <p class="eyebrow"><span class="eyebrow-line"></span> Milestones along the way</p>
+                    <h2 id="achievements-title">Recognition &amp; <span class="accent-text">growth.</span></h2>
+                </div>
+                <p class="section-aside">Every presentation and new challenge is another opportunity to learn.</p>
+            </div>
+            <div class="timeline">
+                <article class="timeline-item">
+                    <span class="timeline-marker" aria-hidden="true"></span>
+                    <div class="timeline-date">MARCH 2026</div>
+                    <div class="timeline-detail"><h3>Second Prize — Paper Presentation</h3><p>English and Physics Paper Presentation, Science Club — PHENMACH.</p></div>
+                    <span class="timeline-count">01</span>
+                </article>
+                <article class="timeline-item">
+                    <span class="timeline-marker" aria-hidden="true"></span>
+                    <div class="timeline-date">IDEA FEST 25</div>
+                    <div class="timeline-detail"><h3>Advanced to the second level</h3><p>Project expo recognition for the QR Code-Based Attendance System.</p></div>
+                    <span class="timeline-count">02</span>
+                </article>
+                <article class="timeline-item">
+                    <span class="timeline-marker" aria-hidden="true"></span>
+                    <div class="timeline-date">SYMPOSIUM 26</div>
+                    <div class="timeline-detail"><h3>Participant</h3><p>Participated in Symposium 26 and academic activities.</p></div>
+                    <span class="timeline-count">03</span>
+                </article>
+                <article class="timeline-item">
+                    <span class="timeline-marker" aria-hidden="true"></span>
+                    <div class="timeline-date">TECHNICAL ACTIVITIES</div>
+                    <div class="timeline-detail"><h3>Technical workshops &amp; presentations</h3><p>Taking part in technical workshops and presentations as opportunities arise.</p></div>
+                    <span class="timeline-count">04</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="section-wrap education-section" id="education" aria-labelledby="education-title">
+            <div class="section-heading">
+                <p class="eyebrow"><span class="eyebrow-line"></span> Education &amp; leadership</p>
+                <h2 id="education-title">Learning by doing.<br><span class="accent-text">Growing together.</span></h2>
+            </div>
+            <div class="education-content">
+                <article class="education-card">
+                    <div class="panel-topline"><span>EXPECTED 2029</span><span>UNDERGRADUATE</span></div>
+                    <h3>B.E. Computer Science Engineering</h3>
+                    <p>Velalar College of Engineering and Technology</p>
+                    <div class="education-details"><span>Erode, Tamil Nadu</span><span>Expected graduation: 2029</span><span>First-year CGPA: 8.5</span></div>
+                </article>
+                <div class="leadership-content">
+                    <h3>Showing up, sharing ideas.</h3>
+                    <p class="body-copy">I’ve taken on team leadership in academic and project-related activities, hosted seminars, and delivered technical presentations. Each experience helps me communicate clearly and work better with others.</p>
+                    <div class="leadership-tags"><span>Team leadership</span><span>Seminar hosting</span><span>Technical presentations</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-wrap contact-section" id="contact" aria-labelledby="contact-title">
+            <p class="eyebrow"><span class="eyebrow-line"></span> Have a project or opportunity?</p>
+            <h2 id="contact-title">Let’s make<br><span class="accent-text">something matter.</span></h2>
+            <p class="contact-intro">I’m open to learning opportunities, internships and conversations about technology.</p>
+            <a class="contact-email" href="mailto:namrithadharshana21@gmail.com">namrithadharshana21@gmail.com <span aria-hidden="true">↗</span></a>
+            <div class="contact-links">
+                <a href="https://github.com/namzbytes" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+                <a href="https://www.linkedin.com/in/namritha-sivachandran-444b72366/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="logo" href="#home">NAMRITHA<span>.</span></a>
+        <p>© <span id="current-year">2026</span> Namritha Sivachandran. Made with curiosity.</p>
+        <a class="footer-top" href="#home">Back to top ↑</a>
+    </footer>
+    <button class="back-to-top" type="button" aria-label="Back to top">↑</button>
 </body>
 </html>
